@@ -1,69 +1,37 @@
-//! SigmaOS-display-manager — display manager CLI.
-//!
-//! Usage:
-//!   sigmaos-disp list | connected | backlights
-//!   sigmaos-disp bright <output|backlight> <0.0-1.0>
-//!   sigmaos-disp info <output>
-//!
-//! Mode/position/rotation need compositor/DRM — reported honestly.
-
-use display_manager::{DisplayManager, DispBackend, HostBackend};
-use std::process::exit;
-
-fn usage() -> ! {
-    eprintln!("usage: sigmaos-disp <list|connected|backlights|bright|info> [args]");
-    exit(2);
+use std::env; use std::fs; use std::path::PathBuf;
+fn state_path() -> PathBuf { dirs::state_dir().map(|p| p.join("sigmaos/display.json")).unwrap_or_else(|| PathBuf::from("/var/lib/sigmaos/display.json"))) }
+fn load() -> sigmaos_display_manager::DisplayConfig {
+    let path = state_path();
+    if path.exists() { sigmaos_display_manager::DisplayConfig::from_json(&fs::read_to_string(&path).unwrap_or_default()).unwrap_or_default() }
+    else { sigmaos_display_manager::DisplayConfig::new() }
 }
-
-fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
-    if args.is_empty() { usage(); }
-    let be = HostBackend;
-    let cmd = args[0].as_str();
-    let rest = &args[1..];
-
-    let result: Result<(), String> = (|| -> Result<(), String> { match cmd {
-        "list" => {
-            let outs = be.outputs()?;
-            print!("{}", DisplayManager::render(&outs));
-            Ok(())
+fn save(cfg: &sigmaos_display_manager::DisplayConfig) -> Result<(), Box<dyn std::error::Error>> {
+    let path = state_path();
+    if let Some(parent) = path.parent() { fs::create_dir_all(parent)?; }
+    fs::write(&path, cfg.to_json()?)?;
+    Ok(())
+}
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args: Vec<String> = env::args().skip(1).collect();
+    if args.is_empty() { eprintln!("usage: sigmaos-display-manager <command>\ncommands: add list set path"); return Ok(()); }
+    match args[0].as_str() {
+        "add" => {
+            if args.len() < 4 { return Err("usage: sigmaos-display-manager add <id> <user> <type>".into()); }
+            let mut cfg = load();
+            cfg.add_session(sigmaos_display_manager::DisplaySession { id: args[1].clone(), user: args[2].clone(), session_type: args[3].clone() })?;
+            save(&cfg)?;
+            println!("session '{}' added", args[1]);
         }
-        "connected" => {
-            let outs = DisplayManager::connected(&be)?;
-            print!("{}", DisplayManager::render(&outs));
-            Ok(())
+        "list" => { for session in load().list_sessions() { println!("{}: {} ({})", session.id, session.user, session.session_type); } }
+        "set" => {
+            if args.len() != 2 { return Err("usage: sigmaos-display-manager set <type>".into()); }
+            let mut cfg = load();
+            cfg.default_session = args[1].clone();
+            save(&cfg)?;
+            println!("default display manager set to '{}'", args[1]);
         }
-        "backlights" => {
-            for (name, max) in be.backlights()? {
-                println!("{:<30} max={}", name, max);
-            }
-            Ok(())
-        }
-        "bright" => {
-            if rest.len() < 2 { return Err("bright <name> <level>".into()); }
-            let level: f32 = rest[1].parse().map_err(|_| "bad level")?;
-            DisplayManager::set_brightness(&be, &rest[0], level).map_err(|e| e.to_string())?;
-            println!("brightness {} = {:.0}%", rest[0], level*100.0);
-            Ok(())
-        }
-        "info" => {
-            let name = rest.get(0).map(|s| s.as_str()).unwrap_or("");
-            let o = DisplayManager::output(&be, name).map_err(|e| e.to_string())?;
-            println!("name: {}", o.name);
-            println!("connected: {}", o.connected);
-            println!("manufacturer: {}", o.manufacturer);
-            println!("model: {}", o.model);
-            println!("serial: {}", o.serial);
-            println!("size: {}x{}mm", o.width_mm, o.height_mm);
-            println!("modes: {}", o.modes.len());
-            for m in &o.modes { println!("  {}", m.label()); }
-            Ok(())
-        }
-        _ => usage(),
-    } })();
-
-    match result {
-        Ok(()) => {}
-        Err(e) => { eprintln!("sigmaos-disp: {}", e); exit(1); }
+        "path" => println!("{}", state_path().display()),
+        _ => return Err(format!("unknown command: {}", args[0]).into()),
     }
+    Ok(())
 }

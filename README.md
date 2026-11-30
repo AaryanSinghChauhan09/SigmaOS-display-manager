@@ -1,16 +1,13 @@
 # SigmaOS-display-manager
 
-Display manager for SigmaOS inspired by SigmaOS Linux
+SigmaOS component: **display-manager**.
 
-- **Category:** Utilities
-- **Engine:** display_manager
-- **Language:** Rust
+## Overview
+Display manager for SigmaOS (sddm/gdm/lightdm support).
 
-## Build & Test
+## Commands
 
-```sh
-cargo build
-cargo test
-```
+`sigmaos-display-manager` — Display manager.
 
-Part of the SigmaOS multi-repository component ecosystem.
+- add/list/set/path
+- State persists under `$XDG_STATE_HOME/sigmaos/`.
