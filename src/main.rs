@@ -74,7 +74,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let sessions = manager.list_sessions();
             println!("Display Sessions:");
             for session in sessions {
-                println!("  {}: {} ({:?}) - {:?}", session.id, session.user, session.session_type, session.status);
+                println!(
+                    "  {}: {} ({:?}) - {:?}",
+                    session.id, session.user, session.session_type, session.status
+                );
             }
             Ok(())
         }
@@ -82,7 +85,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let sessions = manager.list_active_sessions();
             println!("Active Sessions:");
             for session in sessions {
-                println!("  {}: {} ({:?})", session.id, session.user, session.session_type);
+                println!(
+                    "  {}: {} ({:?})",
+                    session.id, session.user, session.session_type
+                );
             }
             Ok(())
         }

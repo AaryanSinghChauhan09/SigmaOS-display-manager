@@ -149,10 +149,7 @@ impl DisplayConfig {
 
     /// Lists active sessions.
     pub fn list_active_sessions(&self) -> Vec<&DisplaySession> {
-        self.sessions
-            .values()
-            .filter(|s| s.is_active())
-            .collect()
+        self.sessions.values().filter(|s| s.is_active()).collect()
     }
 
     /// Sets default session type.
