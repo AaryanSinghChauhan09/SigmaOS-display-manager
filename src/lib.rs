@@ -59,7 +59,13 @@ impl DisplaySession {
     pub fn new(user: String, session_type: SessionType, command: String) -> Self {
         let now = Utc::now();
         Self {
-            id: format!("session-{}", now.timestamp()),
+            // Nanosecond timestamp — second-resolution ids collide when
+            // two sessions are created within the same second.
+            id: format!(
+                "session-{}-{:09}",
+                now.timestamp(),
+                now.timestamp_subsec_nanos()
+            ),
             user,
             session_type,
             status: SessionStatus::Inactive,
@@ -276,7 +282,11 @@ impl DisplayManager {
             fs::create_dir_all(parent)?;
         }
         let json = self.config.to_json()?;
-        fs::write(&self.config_path, json)?;
+        // Write via temp file + rename so a crash can't leave a
+        // truncated config behind.
+        let tmp = self.config_path.with_extension("json.tmp");
+        fs::write(&tmp, json)?;
+        fs::rename(&tmp, &self.config_path)?;
         Ok(())
     }
 
@@ -457,6 +467,15 @@ mod tests {
             manager.get_session(&session_id).unwrap().status,
             SessionStatus::Stopping
         );
+    }
+
+    #[test]
+    fn test_session_ids_are_unique() {
+        // Two sessions created back-to-back must not collide —
+        // second-resolution ids previously overwrote each other.
+        let a = DisplaySession::new("u".into(), SessionType::Wayland, "cmd".into());
+        let b = DisplaySession::new("u".into(), SessionType::Wayland, "cmd".into());
+        assert_ne!(a.id, b.id);
     }
 
     #[test]
