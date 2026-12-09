@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-display-manager
 - **Description:** (no description)
-- **Implementation:** Rust crate — 2 source file(s), ~628 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~647 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
+- **Last commit:** Unique session ids; atomic config save (2026-12-09)
 - **Working tree:** clean
 
 ## Connection status
