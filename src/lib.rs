@@ -8,6 +8,7 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::PathBuf;
 use thiserror::Error;
+use tracing::{debug, info, warn};
 
 /// Errors that can occur in display management.
 #[derive(Debug, Error)]
@@ -264,12 +265,18 @@ impl DisplayManager {
     /// Creates a new display manager.
     pub fn new(config_path: PathBuf) -> Result<Self, DisplayError> {
         let config = if config_path.exists() {
+            debug!("Loading display config from {:?}", config_path);
             let content = fs::read_to_string(&config_path)?;
             DisplayConfig::from_json(&content)?
         } else {
+            debug!("Creating new display config at {:?}", config_path);
             DisplayConfig::new()
         };
 
+        info!(
+            "DisplayManager initialized with {} sessions",
+            config.sessions.len()
+        );
         Ok(Self {
             config,
             config_path,
@@ -287,17 +294,20 @@ impl DisplayManager {
         let tmp = self.config_path.with_extension("json.tmp");
         fs::write(&tmp, json)?;
         fs::rename(&tmp, &self.config_path)?;
+        debug!("Display config saved to {:?}", self.config_path);
         Ok(())
     }
 
     /// Adds a new session.
     pub fn add_session(&mut self, session: DisplaySession) -> Result<(), DisplayError> {
+        debug!("Adding session: {} for user: {}", session.id, session.user);
         self.config.add_session(session)?;
         Ok(())
     }
 
     /// Removes a session.
     pub fn remove_session(&mut self, session_id: &str) -> Result<bool, DisplayError> {
+        debug!("Removing session: {}", session_id);
         self.config.remove_session(session_id)
     }
 
@@ -350,9 +360,11 @@ impl DisplayManager {
     /// Starts a session.
     pub fn start_session(&mut self, session_id: &str) -> Result<(), DisplayError> {
         if let Some(session) = self.config.get_session_mut(session_id) {
+            info!("Starting session {} for user {}", session_id, session.user);
             session.set_status(SessionStatus::Starting);
             Ok(())
         } else {
+            warn!("Failed to start session {}: not found", session_id);
             Err(DisplayError::SessionNotFound(session_id.to_string()))
         }
     }
@@ -360,9 +372,11 @@ impl DisplayManager {
     /// Stops a session.
     pub fn stop_session(&mut self, session_id: &str) -> Result<(), DisplayError> {
         if let Some(session) = self.config.get_session_mut(session_id) {
+            info!("Stopping session {} for user {}", session_id, session.user);
             session.set_status(SessionStatus::Stopping);
             Ok(())
         } else {
+            warn!("Failed to stop session {}: not found", session_id);
             Err(DisplayError::SessionNotFound(session_id.to_string()))
         }
     }

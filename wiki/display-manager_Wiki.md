@@ -1,47 +1,47 @@
 # SigmaOS-display-manager Component Wiki
 
 ## Overview
-SigmaOS-display-manager provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+SigmaOS-display-manager provides Wayland/X11 greeter and seat management for user login within the SigmaOS operating system. It demonstrates compositor integration and desktop session initialization following the principles of clear abstraction and deterministic initialization.
 
 ## Principles
 - **Single Responsibility**: Each component has a single well-defined purpose
-- **SigmaOS-display-manager Abstraction**: Clear abstraction over the component's APIs and functionality
-- **Fail-Fast on SigmaOS-display-manager Initialization Errors**: Fail-fast principle for initialization errors
-- **Deterministic SigmaOS-display-manager Setup**: Deterministic initialization and configuration
-- **Clear Abstraction Over SigmaOS-display-manager APIs**: Well-defined, clear APIs
-- **Composition over Inheritance for SigmaOS-display-manager extensions**: Use composition patterns for extensions
+- **Display Manager Abstraction**: Clear abstraction over X11/Wayland session APIs and functionality
+- **Fail-Fast on Display Manager Initialization Errors**: Fail-fast principle for initialization errors
+- **Deterministic Display Manager Setup**: Deterministic initialization and configuration
+- **Clear Abstraction Over Session APIs**: Well-defined, clear APIs for session control
+- **Composition over Inheritance for Display Manager extensions**: Use composition patterns for extensions
 
 ## Architecture
-SigmaOS-display-manager follows a SigmaOS-display-manager pattern:
-- **SigmaOS-display-manager Core**: Provides SigmaOS-display-manager support, SigmaOS-display-manager management, and SigmaOS-display-manager tracking
-- **Management**: Supports SigmaOS-display-manager management, SigmaOS-display-manager configuration, and SigmaOS-display-manager lifecycle
-- **Tracking**: Supports SigmaOS-display-manager status, SigmaOS-display-manager tracking, and SigmaOS-display-manager lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-display-manager configurations or unsupported SigmaOS-display-manager types
+SigmaOS-display-manager follows a modular pattern:
+- **Display Manager Core**: Provides session management, seat tracking, and status monitoring
+- **Management**: Supports session lifecycle, configuration, and user preferences
+- **Tracking**: Supports active session status, session availability, and session state
+- **Error Handling**: Fail-fast on invalid configurations or unsupported session types
 
 ## API
 The component provides the following public APIs:
-- Manage a SigmaOS-display-manager by given configuration
-- Register a SigmaOS-display-manager by given name
-- Get SigmaOS-display-manager status and SigmaOS-display-manager availability
-- Track SigmaOS-display-manager management and SigmaOS-display-manager tracking
-- Error types for SigmaOS-display-manager failure scenarios or unsupported SigmaOS-display-manager types
+- Manage display sessions by given configuration
+- Register sessions by user and session type
+- Get session status and availability
+- Track session management and lifecycle
+- Error types for failure scenarios or unsupported session types
 
-## Test Structure (Arrange-Act-ASSERT)
+## Test Structure (Arrange-Act-Assert)
 All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-display-manager configuration
-2. **Act**: Execute the code under test (SigmaOS-display-manager init, SigmaOS-display-manager management)
-3. **Assert**: Verify the expected SigmaOS-display-manager results
+1. **Arrange**: Set up test environment with specific display manager configuration
+2. **Act**: Execute the code under test (session init, session management)
+3. **Assert**: Verify the expected session management results
 
 ## Development
 - Follows best practices with clear abstraction boundaries
-- SigmaOS-display-manager initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-display-manager failure scenarios
-- Unit tests provided for SigmaOS-display-manager management and configuration
-- Integration tests for full SigmaOS-display-manager system with actual SigmaOS-display-manager integration
+- Display manager initialization handles both Wayland and X11 gracefully
+- Comprehensive error types for all session failure scenarios
+- Unit tests provided for session management and configuration
+- Integration tests for full display manager system with actual compositor integration
 
 ## TODO
-- Add support for additional SigmaOS-display-manager types
-- Expand SigmaOS-display-manager capabilities (SigmaOS-display-manager features, SigmaOS-display-manager configurations, SigmaOS-display-manager tracking)
-- Add lifecycle features (SigmaOS-display-manager tracking, SigmaOS-display-manager lifecycle, SigmaOS-display-manager propagation)
-- Create integration tests with actual SigmaOS-display-manager systems and SigmaOS-display-manager integration
-- Implement SigmaOS-display-manager persistence and SigmaOS-display-manager state management
+- Add support for additional display server types (KMS/DRM backend)
+- Expand display manager capabilities (hotplug support, multi-seat features, seat switching)
+- Add lifecycle features (session persistence, graceful shutdown, signal handling)
+- Create integration tests with actual Wayland compositors (Hyprland, Sway)
+- Implement display manager state persistence and recovery mechanisms

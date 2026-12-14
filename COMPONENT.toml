@@ -1,8 +1,11 @@
 [component]
 name = "SigmaOS-display-manager"
 version = "0.1.0"
-maturity = "alpha"
+maturity = "beta"
 tier = 5
 owner = "SigmaOS Team"
 purpose = "Wayland/X11 greeter and seat management for user login"
-dependencies = ["SigmaOS-session-manager"]
+
+[cross_references]
+consumed_by = ["SigmaOS-session-manager"]
+consumes = []

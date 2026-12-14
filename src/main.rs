@@ -1,8 +1,21 @@
+//! SigmaOS display manager CLI application.
+
+#![forbid(unsafe_code)]
+
 use sigmaos_display_manager::{DisplayManager, DisplaySession, SessionType};
 use std::path::PathBuf;
 use std::process;
+use tracing_subscriber::EnvFilter;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // Initialize tracing with SIGMAOS_LOG environment variable
+    let log_level = std::env::var("SIGMAOS_LOG").unwrap_or_else(|_| "info".to_string());
+    tracing_subscriber::fmt()
+        .with_env_filter(
+            EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new(&log_level)),
+        )
+        .init();
+
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
         eprintln!("Usage: {} <command> [args]", args[0]);
