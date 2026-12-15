@@ -73,6 +73,8 @@ jobs:
     steps:
       - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
       - uses: dtolnay/rust-toolchain@1482605bfc5719782c1b23d1b2d0bcc2c9201218 # stable
+      - name: Use GNU coreutils for differential tests
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends --allow-remove-essential coreutils-from-gnu
       - uses: actions/cache@0c1c5a93c5e6cca88fcb3c7a5df2038eabf26ff7 # v4.0.2
         with:
           path: |
