@@ -10,3 +10,6 @@ purpose = "Wayland/X11 greeter and seat management for user login"
 [cross_references]
 consumed_by = ["SigmaOS-session-manager"]
 consumes = []
+
+[maturity]
+status = "implemented"
