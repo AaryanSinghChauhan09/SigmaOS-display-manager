@@ -4,7 +4,7 @@ Wayland/X11 greeter and seat management for user login
 
 ## Overview
 
-`SigmaOS-display-manager` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-display-manager` — Wayland/X11 greeter and seat management for user login. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
