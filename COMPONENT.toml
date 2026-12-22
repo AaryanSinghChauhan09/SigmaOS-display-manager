@@ -11,5 +11,9 @@ purpose = "Wayland/X11 greeter and seat management for user login"
 consumed_by = ["SigmaOS-session-manager"]
 consumes = []
 
+[contract]
+provides = []
+depends_on = ["SigmaOS-system"]
+
 [maturity]
 status = "implemented"
