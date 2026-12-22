@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Display manager & login greeter launcher
+- **Description:** Wayland/X11 greeter and seat management for user login
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-display-manager` · Version `0.1.0` · Kind `greeter` · Category `Desktop/UI`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
