@@ -1,7 +1,7 @@
 # SigmaOS-display-manager
 
 - **Description:** Wayland/X11 greeter and seat management for user login
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~674 non-empty LOC
 - **Tests:** `tests/` present
 - **Depends on:** `SigmaOS-system`
