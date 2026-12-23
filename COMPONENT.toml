@@ -4,7 +4,6 @@ description = "Wayland/X11 greeter and seat management for user login"
 language = "rust"
 license = "GPL-3.0-or-later"
 version = "0.1.0"
-maturity = "beta"
 tier = 5
 owner = "SigmaOS Team"
 purpose = "Wayland/X11 greeter and seat management for user login"
