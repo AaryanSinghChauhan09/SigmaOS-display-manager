@@ -1,7 +1,7 @@
 # SigmaOS-display-manager
 
 - **Description:** Wayland/X11 greeter and seat management for user login
-- **Language:** Rust · **Maturity:** Implemented
+- **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~674 non-empty LOC
 - **Tests:** `tests/` present
 - **Depends on:** `SigmaOS-system`
@@ -11,6 +11,10 @@
 ```
 Usage: {} configure-greeter <theme> <background>
 ```
+
+## Test evidence
+
+GitHub Actions CI workflow present (.github/workflows)
 
 ## Quick start
 
@@ -51,7 +55,3 @@ rather than hand-editing._
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
 - [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
 - [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
-
-## Depends on
-
-- [SigmaOS-system](https://github.com/AaryanSinghChauhan09/SigmaOS-system) — Base system orchestration, process supervision, and resource management
