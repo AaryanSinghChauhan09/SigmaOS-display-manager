@@ -1,0 +1,1 @@
+**SigmaOS-display-manager** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-display-manager) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-display-manager/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
