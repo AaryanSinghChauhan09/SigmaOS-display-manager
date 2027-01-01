@@ -13,7 +13,7 @@ consumed_by = ["SigmaOS-session-manager"]
 consumes = []
 
 [contract]
-provides = []
+provides = ["display-management", "greeter", "seat-management", "wayland-session", "x11-session"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
