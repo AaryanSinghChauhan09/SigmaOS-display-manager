@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Wayland/X11 greeter and seat management for user login
- Wayland/X11 greeter and seat management for user login
+ SigmaOS component: Wayland/X11 greeter and seat management for user login
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
