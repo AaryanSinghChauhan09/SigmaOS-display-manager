@@ -11,7 +11,7 @@ Apply this skill when aligning `SigmaOS-display-manager` (`Desktop Environment, 
 
 - **Debian Benchmark:** Debian Desktop Tasks (`tasksel`), XDG Base Directory compliance, and PipeWire + WirePlumber audio
 - **Linux Mint Benchmark:** Mint Cinnamon/XApp, Pop!_OS `COSMIC`/`pop-shell`/`hidpi-daemon`, elementary Pantheon HIG, and Bodhi `Moksha`/low-RAM ergonomics
-- **Contract:** `provides`: none · `depends_on`: `SigmaOS-system`
+- **Contract:** `provides`: `display-management`, `greeter`, `seat-management`, `wayland-session`, `x11-session` · `depends_on`: `SigmaOS-system`
 
 ## 2. Debian-Derived Engineering Practices
 
@@ -38,6 +38,7 @@ Apply this skill when aligning `SigmaOS-display-manager` (`Desktop Environment, 
 - **`dpkg-trigger` deferred hook batching:** coalesce repeated post-install updates (icon caches, MIME DB, initramfs, ldconfig) into idempotent triggers rather than running N times per transaction.
 - **`apt-pinning` & `needrestart` upgrade safety:** honor explicit suite/pocket priorities (`trixie` vs `trixie-sigmaos`) and signal reboot-required / service-restart state atomically after upgrades.
 - **`debsums` & `dpkg-statoverride` integrity:** verify installed file checksums and preserve explicit admin permission overrides across upgrades.
+- **`DEBIAN-GAPS.md` & `verify-deb-policy.sh` gap tracking:** maintain `DEBIAN-GAPS.md` (via `SigmaOS/scripts/generate_debian_gaps_md.py`) and verify built `.deb` packages against `SigmaOS-pkgs-deb/tests/verify-deb-policy.sh` (control fields, DEP-5 `copyright`, compressed changelogs/manpages, and `DEBIAN/conffiles`).
 
 ## 3. Packaging, FHS & Identity Rules
 
