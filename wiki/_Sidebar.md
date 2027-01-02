@@ -1,6 +1,7 @@
 ## SigmaOS-display-manager
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-display-manager — Development Plan
 - [display-manager_Wiki](display-manager_Wiki.md) — SigmaOS-display-manager Component Wiki
 - [omarchy-disp_Wiki](omarchy-disp_Wiki.md) — SigmaOS-display-manager Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-display-manager — Regression Matrix
